@@ -1,10 +1,12 @@
-  #include<stdio.h>
+#include<stdio.h>
 #include<stdlib.h>
 
 typedef struct Node{
     int data; 
     struct Node *next;
 }Node;
+
+
 
 int main ()
 {
@@ -18,6 +20,12 @@ int main ()
     for (int i=0;i<n;i++)
     {   
         temp=malloc(sizeof(struct Node));
+        if(temp==NULL)
+        {
+            printf("memory allocation failed");
+            return 1;
+        
+        }
         printf("Enter the value at position %d: ",i+1);
         scanf("%d",&temp->data);
 
@@ -28,6 +36,7 @@ int main ()
         head=temp;
         tail=temp;
      }
+
      else
      {
         tail->next=temp;
@@ -37,6 +46,12 @@ int main ()
     }
     printf("The original List: \n");
     Node *p=head;
+
+    if(p==NULL)
+    {
+        printf("pointer assignment failed!!");
+        return 1;
+    }
 
     while(p!=NULL)
     {
@@ -48,6 +63,11 @@ int main ()
     Node *newnode=malloc(sizeof(struct Node));
     int k;
 
+if(newnode==NULL)
+{
+    printf("Memory allocation failed");
+    return 1;
+}
     printf("\nEnter the data you have to insert first: ");
     scanf("%d",&newnode->data);
 
@@ -57,24 +77,18 @@ int main ()
     p=head;
     int i=1;
 
-    while(p!=NULL)
-    {   i++;
+    while(p!=NULL && i<k-1)
+    {   
+        p=p->next;
+        i++;
+    }
 
-        if(i==k)
-        {
+       
             temp=p->next;
             p->next=newnode;
             newnode->next=temp;
-            break;
-        }
-        else
-        {
-            p=p->next;
-        }
-    }
-
-
-p=head;
+    
+     p=head;
 
     while(p!=NULL)
 
