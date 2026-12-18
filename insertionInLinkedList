@@ -1,0 +1,87 @@
+  #include<stdio.h>
+#include<stdlib.h>
+
+typedef struct Node{
+    int data; 
+    struct Node *next;
+}Node;
+
+int main ()
+{
+    int n;
+    Node *temp;
+    Node *head=NULL;
+    Node *tail=NULL;
+    printf("Enter the no. of Nodes: ");
+    scanf("%d",&n);
+
+    for (int i=0;i<n;i++)
+    {   
+        temp=malloc(sizeof(struct Node));
+        printf("Enter the value at position %d: ",i+1);
+        scanf("%d",&temp->data);
+
+        temp->next=NULL;
+
+     if(head==NULL)
+     {
+        head=temp;
+        tail=temp;
+     }
+     else
+     {
+        tail->next=temp;
+        tail=temp;
+     }
+
+    }
+    printf("The original List: \n");
+    Node *p=head;
+
+    while(p!=NULL)
+    {
+        printf("%d ",p->data);
+        p=p->next;
+    
+    }
+
+    Node *newnode=malloc(sizeof(struct Node));
+    int k;
+
+    printf("\nEnter the data you have to insert first: ");
+    scanf("%d",&newnode->data);
+
+    printf("Enter the place from beggining where you want to insert: ");
+    scanf("%d",&k);
+
+    p=head;
+    int i=1;
+
+    while(p!=NULL)
+    {   i++;
+
+        if(i==k)
+        {
+            temp=p->next;
+            p->next=newnode;
+            newnode->next=temp;
+            break;
+        }
+        else
+        {
+            p=p->next;
+        }
+    }
+
+
+p=head;
+
+    while(p!=NULL)
+
+    {
+        printf("%d ",p->data);
+        p=p->next;
+    }
+
+    return 0;
+}
